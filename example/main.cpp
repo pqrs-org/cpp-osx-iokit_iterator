@@ -6,7 +6,9 @@
 namespace {
 void print_class_name(const pqrs::osx::iokit_object_ptr& object_ptr) {
   io_iterator_t it = IO_OBJECT_NULL;
-  pqrs::osx::kern_return r = IORegistryEntryGetChildIterator(*object_ptr, kIOServicePlane, &it);
+  pqrs::osx::kern_return r = IORegistryEntryGetChildIterator(*object_ptr,
+                                                             kIOServicePlane,
+                                                             &it);
   if (r) {
     auto iokit_iterator = pqrs::osx::adopt_iokit_iterator(it);
 

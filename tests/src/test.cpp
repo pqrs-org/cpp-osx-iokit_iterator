@@ -14,7 +14,9 @@ io_iterator_t make_child_iterator() {
   boost::ut::expect(static_cast<bool>(entry) == true);
 
   io_iterator_t it = IO_OBJECT_NULL;
-  pqrs::osx::kern_return r = IORegistryEntryGetChildIterator(*entry, kIOServicePlane, &it);
+  pqrs::osx::kern_return r = IORegistryEntryGetChildIterator(*entry,
+                                                             kIOServicePlane,
+                                                             &it);
   boost::ut::expect(static_cast<bool>(r) == true);
 
   return it;
